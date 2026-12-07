@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
+import MarketplaceSuite from './components/MarketplaceSuite.jsx'
+import './premium-theme.css'
 
 const categories = [
   { icon: '🥬', name: 'Groceries' },
@@ -83,6 +85,7 @@ function App() {
   const [selectedQuantity, setSelectedQuantity] = useState(1)
   const [cart, setCart] = useState([])
   const [showCart, setShowCart] = useState(false)
+  const [showNotifications, setShowNotifications] = useState(false)
   const [selectedShop, setSelectedShop] = useState(null)
   const [shopList, setShopList] = useState(() => {
     try {
@@ -99,17 +102,23 @@ function App() {
 
 
   const [vendorName, setVendorName] = useState('')
+  const [vendorOwner, setVendorOwner] = useState('')
+  const [vendorEmail, setVendorEmail] = useState('')
+  const [vendorPhone, setVendorPhone] = useState('')
   const [vendorCategory, setVendorCategory] = useState('Groceries')
   const [vendorLocation, setVendorLocation] = useState('')
   const [vendorDescription, setVendorDescription] = useState('')
   
-  const openVendorForm = () => {
-    setShowVendorForm(true)
-    document.getElementById('vendor-registration')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    })
-  }
+  const openVendorForm = () => setShowVendorForm(true)
+
+  useEffect(() => {
+    if (showVendorForm) {
+      document.getElementById('vendor-registration')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      })
+    }
+  }, [showVendorForm])
 
 
   const filteredShops = shopList.filter((shop) => {
@@ -408,13 +417,15 @@ const filteredProducts = products.filter((product) => {
       <header className="navbar">
         <a className="brand" href="#" aria-label="LocalLane home">
           <span className="brand-mark">L</span>
-          <span>local<span className="brand-accent">lane</span></span>
+          <span>Local<span className="brand-accent">Lane</span></span>
         </a>
 
         <nav className="nav-links">
-          <a href="#discover">Discover</a>
+          <a href="#trending">Trending</a>
+          <a href="#second-life">Second Life</a>
           <a href="#shops">Local shops</a>
-          <a href="#products">Products</a>
+          <a href="#seller-hub">For sellers</a>
+          <a href="#about-us">About</a>
         </nav>
         <button
   className="sell-link"
@@ -422,6 +433,10 @@ const filteredProducts = products.filter((product) => {
 >
   🛒 Cart ({cart.reduce((total, item) => total + item.quantity, 0)})
 </button>
+        <div className="notification-wrap">
+          <button className="notification-button" onClick={() => setShowNotifications((value) => !value)} aria-label="Open notifications">♧<span className="notification-dot" /></button>
+          {showNotifications && <div className="notification-panel"><strong>Notifications</strong><p><span>✦</span> New team picks have been added to Trending.</p><p><span>↻</span> Second Life has fresh inspected finds.</p><p><span>✓</span> Seller review queue is ready for demo actions.</p><button onClick={() => setShowNotifications(false)}>Close</button></div>}
+        </div>
 
         <a
   className="sell-link join-us-link"
@@ -444,16 +459,15 @@ const filteredProducts = products.filter((product) => {
             </div>
 
             <h1>
-              Good things
+              Discover what's
               <br />
-              are <em>closer</em> than
+              <em>trending</em> around
               <br />
-              you think.
+              your corner.
             </h1>
 
             <p className="hero-description">
-              Meet the independent shops, passionate makers, and hidden gems
-              that make your neighbourhood special.
+              Explore products selected by our team, discover neighbourhood businesses, and find quality-checked second-life deals — all in one place.
             </p>
 
             <div className="search-box">
@@ -520,6 +534,21 @@ const filteredProducts = products.filter((product) => {
             </div>
           </div>
         </section>
+
+        <MarketplaceSuite
+          onOpenSeller={openVendorForm}
+          onAddToCart={(product) => {
+            setCart((currentCart) => {
+              const existingItem = currentCart.find((item) => item.name === product.name)
+              if (existingItem) {
+                return currentCart.map((item) => item.name === product.name
+                  ? { ...item, quantity: item.quantity + 1 }
+                  : item)
+              }
+              return [...currentCart, { ...product, quantity: 1 }]
+            })
+          }}
+        />
 
         <section className="category-section" aria-label="Shop by category">
           <div className="section-heading">
@@ -723,6 +752,9 @@ const filteredProducts = products.filter((product) => {
 
                   const newShop = {
                     name: vendorName,
+                    owner: vendorOwner,
+                    email: vendorEmail,
+                    phone: vendorPhone,
                     type: `${vendorCategory} · Local business`,
                     location: vendorLocation,
                     rating: 'New',
@@ -733,6 +765,9 @@ const filteredProducts = products.filter((product) => {
 
                   setShopList((current) => [...current, newShop])
                   setVendorName('')
+                  setVendorOwner('')
+                  setVendorEmail('')
+                  setVendorPhone('')
                   setVendorLocation('')
                   setVendorDescription('')
                   setVendorCategory('Groceries')
@@ -749,6 +784,38 @@ const filteredProducts = products.filter((product) => {
                     value={vendorName}
                     onChange={(event) => setVendorName(event.target.value)}
                     placeholder="e.g. Namma Corner Store"
+                  />
+                </label>
+
+                <label>
+                  Owner name
+                  <input
+                    required
+                    value={vendorOwner}
+                    onChange={(event) => setVendorOwner(event.target.value)}
+                    placeholder="Your full name"
+                  />
+                </label>
+
+                <label>
+                  Contact email
+                  <input
+                    type="email"
+                    required
+                    value={vendorEmail}
+                    onChange={(event) => setVendorEmail(event.target.value)}
+                    placeholder="you@example.com"
+                  />
+                </label>
+
+                <label>
+                  Contact number
+                  <input
+                    type="tel"
+                    required
+                    value={vendorPhone}
+                    onChange={(event) => setVendorPhone(event.target.value)}
+                    placeholder="10-digit mobile number"
                   />
                 </label>
 
@@ -832,10 +899,10 @@ const filteredProducts = products.filter((product) => {
       <footer className="footer">
         <a className="brand" href="#discover">
           <span className="brand-mark">L</span>
-          <span>local<span className="brand-accent">lane</span></span>
+          <span>Local<span className="brand-accent">Lane</span></span>
         </a>
         <p>Made for neighbourhoods. Built for local dreams.</p>
-        <span>© 2026 LocalLane · College project demo</span>
+        <span>© 2026 LocalLane · Static demonstration</span>
       </footer>
     </div>
   )
