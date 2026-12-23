@@ -47,3 +47,4 @@ button:hover,.vendor-submit:hover{filter:brightness(1.08)}
 .vendor-submit{background:#ff806b!important;color:#101827!important;border:0!important;border-radius:12px!important;font-weight:850!important}
 .empty-state{color:#aebdd0!important}
 @media(max-width:760px){.hero{border-radius:20px!important}.navbar{padding-inline:16px!important}.hero-copy h1,.hero h1{font-size:clamp(2.5rem,12vw,4.4rem)!important}.shop-grid,.product-grid{gap:14px!important}.join-banner{padding:24px!important}}
+/* LocalLane refresh verification */
