@@ -716,7 +716,7 @@ h2 {
   box-shadow: 0 0 0 3px #77916a1c;
 }
 
-.vendor-form-card label:nth-of-type(4) {
+.vendor-form-card label:last-of-type {
   grid-column: 1 / -1;
 }
 
@@ -761,7 +761,7 @@ h2 {
   .vendor-form-section { padding: 30px 6%; }
   .vendor-form-card { padding: 22px; }
   .vendor-form-card form { grid-template-columns: 1fr; }
-  .vendor-form-card label:nth-of-type(4) { grid-column: auto; }
+  .vendor-form-card label:last-of-type { grid-column: auto; }
   .vendor-form-actions { flex-wrap: wrap; }
 }
 .join-us-link {
@@ -773,3 +773,17 @@ h2 {
   font-weight: 700;
   text-decoration: none;
 }
+/* Marketplace update: responsive navigation notifications */
+.navbar { gap: 14px; }
+.nav-links { gap: clamp(10px, 1.6vw, 24px); }
+.nav-links a { white-space: nowrap; }
+.notification-wrap { position: relative; flex-shrink: 0; }
+.notification-button { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #e5e4da; border-radius: 50%; background: #fffdf7; color: #31513b; font-size: 19px; }
+.notification-dot { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: #dc825b; }
+.notification-panel { position: absolute; z-index: 1500; top: calc(100% + 12px); right: 0; width: 270px; padding: 16px; border: 1px solid #e7e5dc; border-radius: 7px; background: #fffdf7; box-shadow: 0 12px 35px #263b311c; }
+.notification-panel>strong { display: block; margin-bottom: 12px; color: #244b38; font-size: 12px; }
+.notification-panel p { display: flex; gap: 8px; margin: 0; padding: 10px 0; border-top: 1px solid #efeee7; color: #758074; font-size: 9px; line-height: 1.5; }
+.notification-panel p span { color: #d17d58; }
+.notification-panel>button { margin-top: 8px; padding: 7px 11px; border: 0; border-radius: 3px; background: #244b38; color: white; font-size: 9px; }
+@media (max-width: 1100px) { .navbar { padding-left: 4%; padding-right: 4%; gap: 9px; } .nav-links { gap: 11px; } .nav-links a { font-size: 10px; } .brand { font-size: 20px; } .sell-link { padding: 9px 11px; font-size: 10px; } }
+@media (max-width: 650px) { .navbar { height: auto; min-height: 68px; flex-wrap: wrap; padding: 12px 5%; gap: 9px; } .nav-links { display: flex; order: 5; width: 100%; gap: 19px; overflow-x: auto; padding: 5px 0 2px; scrollbar-width: none; } .nav-links::-webkit-scrollbar { display: none; } .nav-links a { flex-shrink: 0; font-size: 10px; } .navbar .join-us-link { display: none; } .navbar .sell-link { padding: 8px 10px; } .notification-button { width: 34px; height: 34px; } }
