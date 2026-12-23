@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import MarketplaceSuite from './components/MarketplaceSuite.jsx'
 import './premium-theme.css'
+import './quick-refresh.css'
 
 const categories = [
   { icon: '🥬', name: 'Groceries' },
